@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cortes & Origen — Venta y distribución de carnes nacionales, cortes importados Angus/Prime y menudencias frescas de res con cadena de frío garantizada (0°C - 4°C) para hogares y Horeca.">
+  <title>Cortes &amp; Origen | Carnes Nacionales, Importadas y Menudencias de Res</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F4F1EA',
+            alabaster: '#FAFAFA',
+            burgundy: {
+              DEFAULT: '#7A1C1C',
+              dark: '#5E1313',
+              light: '#992828'
+            },
+            charcoal: '#1A1A1A',
+            bronze: {
+              DEFAULT: '#C59B27',
+              light: '#D9B44A',
+              dark: '#A47F1B'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    body {
+      background-color: #FAFAFA;
+      color: #1A1A1A;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    /* Custom scrollbar for cart drawer */
+    .cart-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .cart-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(122, 28, 28, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-charcoal antialiased">
+
+  <!-- =====================================================================
+       1. HEADER / BARRA DE NAVEGACIÓN
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-full bg-burgundy text-cream flex items-center justify-center shadow-md group-hover:bg-burgundy-dark transition">
+            <i class="fa-solid fa-cow text-lg text-bronze-light"></i>
+          </div>
+          <div>
+            <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-charcoal block leading-none">
+              Cortes <span class="text-burgundy">&amp;</span> Origen
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-stone-500 font-semibold">
+              Selección Cárnica B2B &amp; B2C
+            </span>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-stone-700" aria-label="Navegación principal">
+          <a href="#inicio" class="hover:text-burgundy transition">Inicio</a>
+          <a href="#catalogo" data-nav-filter="nacional" class="hover:text-burgundy transition">Cortes Nacionales</a>
+          <a href="#catalogo" data-nav-filter="importado" class="hover:text-burgundy transition">Cortes Importados</a>
+          <a href="#catalogo" data-nav-filter="menudencia" class="hover:text-burgundy transition">Menudencias de Res</a>
+          <a href="#mayorista" class="hover:text-burgundy transition">Ventas al por Mayor (Horeca)</a>
+          <a href="#contacto" class="hover:text-burgundy transition">Contacto</a>
+        </nav>
+
+        <!-- Acciones: WhatsApp + Carrito + Menú Móvil -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="https://wa.me/51999888777?text=Hola%20Cortes%20%26%20Origen%2C%20deseo%20cotizar%20cortes%20de%20res."
+             target="_blank" rel="noopener noreferrer"
+             class="hidden sm:inline-flex items-center gap-2 bg-burgundy hover:bg-burgundy-dark text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>Cotizar por WhatsApp</span>
+          </a>
+
+          <!-- Botón Carrito -->
+          <button type="button" id="openCartBtn"
+                  class="relative inline-flex items-center gap-2 bg-cream hover:bg-stone-200 text-charcoal border border-stone-300 px-3.5 py-2.5 rounded-lg transition"
+                  aria-label="Abrir carrito de pedidos">
+            <i class="fa-solid fa-cart-shopping text-burgundy"></i>
+            <span class="hidden md:inline text-sm font-semibold">Pedido</span>
+            <span id="cartCountBadge"
+                  class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-burgundy text-white">
+              0
+            </span>
+          </button>
+
+          <!-- Botón Menú Móvil -->
+          <button type="button" id="mobileMenuBtn"
+                  class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-stone-300 text-charcoal hover:bg-cream transition"
+                  aria-label="Abrir menú">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-alabaster border-t border-stone-200 px-4 py-4 space-y-2">
+      <a href="#inicio" class="block py-2 px-3 rounded-lg hover:bg-cream font-medium">Inicio</a>
+      <a href="#catalogo" data-nav-filter="nacional" class="block py-2 px-3 rounded-lg hover:bg-cream font-medium">Cortes Nacionales</a>
+      <a href="#catalogo" data-nav-filter="importado" class="block py-2 px-3 rounded-lg hover:bg-cream font-medium">Cortes Importados</a>
+      <a href="#catalogo" data-nav-filter="menudencia" class="block py-2 px-3 rounded-lg hover:bg-cream font-medium">Menudencias de Res</a>
+      <a href="#mayorista" class="block py-2 px-3 rounded-lg hover:bg-cream font-medium">Ventas al por Mayor (Horeca)</a>
+      <a href="#contacto" class="block py-2 px-3 rounded-lg hover:bg-cream font-medium">Contacto</a>
+      <a href="https://wa.me/51999888777?text=Hola%20Cortes%20%26%20Origen%2C%20deseo%20cotizar%20cortes%20de%20res."
+         target="_blank" rel="noopener noreferrer"
+         class="flex items-center justify-center gap-2 bg-burgundy text-white font-semibold py-2.5 rounded-lg mt-2">
+        <i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         2. HERO SECTION (PORTADA)
+         =================================================================== -->
+    <section id="inicio" class="relative overflow-hidden bg-charcoal text-white">
+      <!-- Slider de imágenes transitorias de fondo -->
+      <div id="heroBgSlider" class="absolute inset-0" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80"
+             alt="Cortes de carne de res premium marmoleados"
+             class="hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-50 transition-opacity duration-1000">
+        <img src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1920&q=80"
+             alt="Cortes selectos a la parrilla"
+             class="hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000">
+        <img src="https://images.unsplash.com/photo-1603048297172-c92544798d5a?auto=format&fit=crop&w=1920&q=80"
+             alt="Carne fresca de res empacada y seleccionada"
+             class="hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000">
+        <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/85 to-charcoal/40"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bronze/20 border border-bronze/40 text-bronze-light text-xs font-semibold uppercase tracking-wider mb-6">
+            <i class="fa-solid fa-award"></i>
+            <span>Calidad de Exportación · B2B &amp; B2C</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-bold leading-tight text-white mb-6">
+            Excelencia Cárnica: Cortes Nacionales, Importados y Menudencias Seleccionadas de Res
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-200 leading-relaxed mb-8 max-w-2xl">
+            Trazabilidad garantizada desde el origen, cadena de frío ininterrumpida y frescura diaria. Abastecemos
+            hogares exigentes, parrilleros, hoteles y restaurantes con cortes empacados al vacío y menudencias limpias
+            listas para cocinar.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3.5 mb-10">
+            <a href="#catalogo"
+               class="inline-flex items-center justify-center gap-2 bg-burgundy hover:bg-burgundy-dark text-white font-semibold px-7 py-3.5 rounded-lg shadow-lg transition">
+              <i class="fa-solid fa-utensils"></i>
+              <span>Explorar Catálogo</span>
+            </a>
+            <a href="#mayorista"
+               class="inline-flex items-center justify-center gap-2 bg-cream/10 hover:bg-cream/20 border border-bronze/60 text-white font-semibold px-7 py-3.5 rounded-lg backdrop-blur-sm transition">
+              <i class="fa-solid fa-file-invoice-dollar text-bronze-light"></i>
+              <span>Pedir Lista de Precios (Mayorista)</span>
+            </a>
+          </div>
+
+          <!-- Insignias de confianza -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-white/15">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-bronze-light shrink-0">
+                <i class="fa-solid fa-temperature-low"></i>
+              </div>
+              <div class="text-xs sm:text-sm">
+                <strong class="block text-white">Cadena de frío 0°C - 4°C</strong>
+                <span class="text-stone-300">Transporte refrigerado</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-bronze-light shrink-0">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div class="text-xs sm:text-sm">
+                <strong class="block text-white">Certificación Sanitaria</strong>
+                <span class="text-stone-300">Inocuidad y trazabilidad</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-bronze-light shrink-0">
+                <i class="fa-solid fa-truck-fast"></i>
+              </div>
+              <div class="text-xs sm:text-sm">
+                <strong class="block text-white">Envío a domicilio y Horeca</strong>
+                <span class="text-stone-300">Entregas programadas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. CATÁLOGO INTERACTIVO CON FILTROS POR CATEGORÍA
+         =================================================================== -->
+    <section id="catalogo" class="py-16 sm:py-20 bg-alabaster">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-burgundy">Selección Diaria</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-charcoal mt-1">
+              Catálogo de Cortes y Menudencias
+            </h2>
+            <p class="text-stone-600 mt-2 max-w-2xl">
+              Elige el peso o presentación que necesitas y agrégalo a tu pedido para cotizar o confirmar al instante por WhatsApp.
+            </p>
+          </div>
+          <div id="catalogCounter" class="text-sm font-semibold text-stone-600 bg-cream px-4 py-2 rounded-full border border-stone-200 self-start md:self-auto">
+            Mostrando 22 productos
+          </div>
+        </div>
+
+        <!-- Tabs de Categoría -->
+        <div class="flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label="Filtrar catálogo por categoría">
+          <button type="button" data-filter="all"
+                  class="filter-tab active px-5 py-2.5 rounded-full text-sm font-semibold transition bg-burgundy text-white shadow-sm">
+            Todos
+          </button>
+          <button type="button" data-filter="nacional"
+                  class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-cream text-charcoal hover:bg-stone-200 border border-stone-200">
+            Carnes Nacionales
+          </button>
+          <button type="button" data-filter="importado"
+                  class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-cream text-charcoal hover:bg-stone-200 border border-stone-200">
+            <i class="fa-solid fa-crown text-bronze mr-1"></i> Carnes Importadas
+          </button>
+          <button type="button" data-filter="menudencia"
+                  class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-cream text-charcoal hover:bg-stone-200 border border-stone-200">
+            Menudencias de Res
+          </button>
+        </div>
+
+        <!-- Grid de Productos (renderizado por JS) -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Productos inyectados dinámicamente desde assets/js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. SECCIÓN DIFERENCIAL: FRESCURA EN MENUDENCIAS Y CADENA DE FRÍO
+         =================================================================== -->
+    <section class="py-16 sm:py-20 bg-cream border-y border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1000&q=80"
+                 alt="Cortes frescos de res y empaque higiénico"
+                 class="w-full h-[380px] sm:h-[440px] object-cover rounded-2xl shadow-xl">
+            <div class="absolute -bottom-5 right-4 sm:right-6 bg-charcoal text-white p-4 sm:p-5 rounded-xl shadow-lg border border-bronze/40 max-w-xs">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-snowflake text-2xl text-bronze-light"></i>
+                <div>
+                  <div class="text-sm font-bold">Control Térmico 0°C – 4°C</div>
+                  <div class="text-xs text-stone-300">De planta a tu cocina sin romper el frío</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-burgundy">Estándar Sanitario Superior</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-5">
+              Frescura en Menudencias y Cadena de Frío Garantizada
+            </h2>
+            <p class="text-stone-700 leading-relaxed mb-6">
+              Sabemos que la confianza en un proveedor cárnico se demuestra tanto en un <em>Ribeye Prime</em> como en
+              un corazón o mondongo de res. Por eso aplicamos un protocolo estricto de limpieza, lavado con agua
+              ozonizada y enfriamiento rápido.
+            </p>
+
+            <div class="space-y-4">
+              <div class="flex gap-4 bg-alabaster p-4 rounded-xl border border-stone-200">
+                <div class="w-11 h-11 rounded-lg bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-droplet"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-charcoal">Limpieza Profunda Sin Olores Fuertes</h3>
+                  <p class="text-sm text-stone-600">
+                    Menudencias seleccionadas del día, desgrasadas y lavadas bajo estándares inocuos, listas para anticuchos, guisos o parrilla.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4 bg-alabaster p-4 rounded-xl border border-stone-200">
+                <div class="w-11 h-11 rounded-lg bg-bronze/15 text-bronze-dark flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-box-open"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-charcoal">Empaque al Vacío de Alta Barrera</h3>
+                  <p class="text-sm text-stone-600">
+                    Conserva jugosidad, color natural y terneza, evitando mermas por oxidación y facilitando el almacenamiento en cámara o congelador.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4 bg-alabaster p-4 rounded-xl border border-stone-200">
+                <div class="w-11 h-11 rounded-lg bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-charcoal">Trazabilidad y Rotación Diaria</h3>
+                  <p class="text-sm text-stone-600">
+                    Cada lote cuenta con fecha de faena, registro sanitario y control de temperatura desde el camal autorizado hasta tu local.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. SECCIÓN B2B (RESTAURANTES, PARRILLAS, HOTELES Y CARNICERÍAS)
+         =================================================================== -->
+    <section id="mayorista" class="py-16 sm:py-20 bg-alabaster">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-charcoal text-white rounded-3xl overflow-hidden shadow-2xl border border-stone-800">
+          <div class="grid lg:grid-cols-12">
+            <!-- Columna Informativa -->
+            <div class="lg:col-span-5 p-8 sm:p-10 lg:p-12 bg-gradient-to-br from-burgundy-dark via-burgundy to-charcoal flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-bronze-light mb-3">
+                  Canal Horeca &amp; Mayorista
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight mb-4">
+                  Abastecimiento Cárnico para tu Negocio
+                </h2>
+                <p class="text-stone-200 text-sm sm:text-base leading-relaxed mb-6">
+                  Atendemos restaurantes, parrillas, hoteles, concesionarios y carnicerías con precios preferenciales por
+                  volumen, porcionado a medida y entregas puntuales.
+                </p>
+
+                <ul class="space-y-3 text-sm text-stone-100">
+                  <li class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-check text-bronze-light"></i>
+                    <span>Listas de precios semanales y crédito corporativo</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-check text-bronze-light"></i>
+                    <span>Facturación electrónica y guías de remisión</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-check text-bronze-light"></i>
+                    <span>Cajas selladas importadas y menudencias por volumen</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mt-8 pt-6 border-t border-white/15 text-sm text-stone-300">
+                <div><i class="fa-solid fa-phone text-bronze-light mr-2"></i> Línea Mayorista: <strong class="text-white">(01) 555-0192</strong></div>
+                <div class="mt-1"><i class="fa-brands fa-whatsapp text-bronze-light mr-2"></i> WhatsApp B2B: <strong class="text-white">+51 999 888 777</strong></div>
+              </div>
+            </div>
+
+            <!-- Formulario B2B -->
+            <div class="lg:col-span-7 p-8 sm:p-10 lg:p-12 bg-white text-charcoal">
+              <h3 class="font-display text-2xl font-bold text-charcoal mb-2">Solicitar Lista de Precios Mayorista</h3>
+              <p class="text-sm text-stone-600 mb-6">
+                Completa tus datos y un asesor comercial te enviará la cotización personalizada el mismo día.
+              </p>
+
+              <form id="b2bForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="b2bName" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">
+                    Nombre / Empresa *
+                  </label>
+                  <input type="text" id="b2bName" required placeholder="Ej. Parrilla El Roble S.A.C."
+                         class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-burgundy text-sm">
+                </div>
+
+                <div>
+                  <label for="b2bRuc" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">
+                    RUC *
+                  </label>
+                  <input type="text" id="b2bRuc" required placeholder="Ej. 20601234567"
+                         class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-burgundy text-sm">
+                </div>
+
+                <div>
+                  <label for="b2bPhone" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">
+                    Teléfono / WhatsApp *
+                  </label>
+                  <input type="tel" id="b2bPhone" required placeholder="+51 999 000 000"
+                         class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-burgundy text-sm">
+                </div>
+
+                <div>
+                  <label for="b2bType" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">
+                    Tipo de Negocio *
+                  </label>
+                  <select id="b2bType" required
+                          class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-burgundy text-sm bg-white">
+                    <option value="">Seleccionar...</option>
+                    <option value="Restaurante / Parrilla">Restaurante / Parrilla</option>
+                    <option value="Hotel / Catering">Hotel / Catering</option>
+                    <option value="Carnicería / Minimarket">Carnicería / Minimarket</option>
+                    <option value="Concesionario de Alimentos">Concesionario de Alimentos</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="b2bVolume" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">
+                    Volumen Semanal Estimado *
+                  </label>
+                  <select id="b2bVolume" required
+                          class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-burgundy text-sm bg-white">
+                    <option value="">Seleccionar...</option>
+                    <option value="20 - 50 kg / semana">20 – 50 kg / semana</option>
+                    <option value="50 - 150 kg / semana">50 – 150 kg / semana</option>
+                    <option value="150 - 500 kg / semana">150 – 500 kg / semana</option>
+                    <option value="Más de 500 kg / semana">Más de 500 kg / semana</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="b2bProducts" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">
+                    Productos de Interés *
+                  </label>
+                  <input type="text" id="b2bProducts" required placeholder="Ej. Picaña, Bife ancho, Corazón de res"
+                         class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-burgundy text-sm">
+                </div>
+
+                <div class="sm:col-span-2 pt-2">
+                  <button type="submit"
+                          class="w-full bg-burgundy hover:bg-burgundy-dark text-white font-semibold py-3 rounded-lg shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Enviar Solicitud Mayorista por WhatsApp</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. FOOTER
+       ===================================================================== -->
+  <footer id="contacto" class="bg-charcoal text-stone-300 pt-14 pb-8 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-stone-800">
+        <!-- Marca -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <i class="fa-solid fa-cow text-bronze-light text-xl"></i>
+            <span class="font-display text-xl font-bold text-white">Cortes &amp; Origen</span>
+          </div>
+          <p class="text-sm text-stone-400 leading-relaxed mb-4">
+            Distribución especializada de carnes nacionales, cortes importados Angus/Prime y menudencias frescas de
+            res con cadena de frío garantizada.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded bg-stone-800 text-bronze-light border border-stone-700">SENASA / DIGESA</span>
+            <span class="px-2.5 py-1 rounded bg-stone-800 text-stone-200 border border-stone-700">BPM &amp; HACCP</span>
+          </div>
+        </div>
+
+        <!-- Horarios y Zonas -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Horarios y Reparto</h4>
+          <ul class="space-y-2 text-sm text-stone-400">
+            <li><strong class="text-stone-200">Lun – Sáb:</strong> 06:00 a 19:00 hrs</li>
+            <li><strong class="text-stone-200">Domingos:</strong> 07:00 a 13:00 hrs</li>
+            <li class="pt-1"><strong class="text-stone-200">Zonas de reparto:</strong> Lima Metropolitana, Callao y balnearios (rutas refrigeradas).</li>
+          </ul>
+        </div>
+
+        <!-- Métodos de Pago -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Métodos de Pago</h4>
+          <ul class="space-y-2 text-sm text-stone-400">
+            <li><i class="fa-solid fa-credit-card text-bronze-light mr-2"></i> Tarjetas Visa / Mastercard</li>
+            <li><i class="fa-solid fa-mobile-screen text-bronze-light mr-2"></i> Yape / Plin</li>
+            <li><i class="fa-solid fa-building-columns text-bronze-light mr-2"></i> Transferencia Bancaria (BCP / BBVA / Interbank)</li>
+            <li><i class="fa-solid fa-file-invoice text-bronze-light mr-2"></i> Crédito corporativo Horeca</li>
+          </ul>
+        </div>
+
+        <!-- Enlaces Rápidos -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Enlaces Rápidos</h4>
+          <ul class="space-y-2 text-sm text-stone-400">
+            <li><a href="#inicio" class="hover:text-bronze-light transition">Inicio</a></li>
+            <li><a href="#catalogo" class="hover:text-bronze-light transition">Catálogo Completo</a></li>
+            <li><a href="#mayorista" class="hover:text-bronze-light transition">Ventas Mayoristas (Horeca)</a></li>
+            <li><a href="https://wa.me/51999888777" target="_blank" rel="noopener noreferrer" class="hover:text-bronze-light transition">Atención por WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-stone-500">
+        <div>&copy; 2026 Cortes &amp; Origen S.A.C. Todos los derechos reservados.</div>
+        <div>Cadena de frío certificada 0°C – 4°C</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       6. CARRITO / RESUMEN DE PEDIDO LATERAL (DRAWER)
+       ===================================================================== -->
+  <div id="cartOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+  <aside id="cartDrawer"
+         class="fixed top-0 right-0 h-full w-full max-w-md bg-alabaster z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+         aria-label="Resumen de pedido">
+    <!-- Header Drawer -->
+    <div class="px-6 py-5 bg-charcoal text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-cart-shopping text-bronze-light"></i>
+        <h3 class="font-display text-xl font-bold">Tu Pedido</h3>
+      </div>
+      <button type="button" id="closeCartBtn"
+              class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition"
+              aria-label="Cerrar carrito">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Lista de Productos -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto cart-scroll p-6 space-y-4">
+      <!-- Items inyectados por JS -->
+    </div>
+
+    <!-- Footer Drawer -->
+    <div class="p-6 bg-cream border-t border-stone-200 space-y-4">
+      <div class="flex justify-between items-center text-sm text-stone-600">
+        <span>Total de kilos / cajas:</span>
+        <strong id="cartTotalItems" class="text-charcoal">0</strong>
+      </div>
+      <div class="flex justify-between items-center">
+        <span class="font-semibold text-charcoal">Subtotal estimado:</span>
+        <span id="cartSubtotal" class="font-display text-2xl font-bold text-burgundy">S/ 0.00</span>
+      </div>
+      <p class="text-[11px] text-stone-500">
+        * Los precios son referenciales por kg. El peso exacto y costo de envío se confirman por WhatsApp antes del despacho.
+      </p>
+      <div class="grid grid-cols-1 gap-2.5">
+        <button type="button" id="sendWhatsAppOrderBtn"
+                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 rounded-lg shadow-md transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+          <i class="fa-brands fa-whatsapp text-xl"></i>
+          <span>Enviar pedido por WhatsApp</span>
+        </button>
+        <button type="button" id="clearCartBtn"
+                class="w-full text-xs font-semibold text-stone-500 hover:text-burgundy py-1.5 transition">
+          Vaciar pedido
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast de confirmación -->
+  <div id="toastNotification"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-charcoal text-white text-sm font-medium px-5 py-3 rounded-full shadow-xl border border-bronze/40 z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastMessage">Producto agregado al pedido</span>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
