@@ -91,13 +91,37 @@
         </a>
 
         <!-- Navegación Desktop (una sola línea, sin apretarse) -->
-        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-medium text-stone-700" aria-label="Navegación principal">
-          <a href="#inicio" class="hover:text-burgundy transition whitespace-nowrap">Inicio</a>
-          <a href="#catalogo" data-nav-filter="nacional" class="hover:text-burgundy transition whitespace-nowrap">Cortes Nacionales</a>
-          <a href="#catalogo" data-nav-filter="importado" class="hover:text-burgundy transition whitespace-nowrap">Cortes Importados</a>
-          <a href="#catalogo" data-nav-filter="menudencia" class="hover:text-burgundy transition whitespace-nowrap">Menudencias</a>
-          <a href="#mayorista" class="hover:text-burgundy transition whitespace-nowrap">Mayorista (Horeca)</a>
-          <a href="#contacto" class="hover:text-burgundy transition whitespace-nowrap">Contacto</a>
+        <!-- Navegación Desktop con línea de carga animada al pasar el cursor -->
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-7 font-['Montserrat'] text-[13px] xl:text-sm font-semibold text-stone-700" aria-label="Navegación principal">
+          <a href="#inicio" class="relative group py-1.5 hover:text-burgundy transition whitespace-nowrap">
+            Inicio
+            <span class="absolute left-0 bottom-0 h-[2px] w-0 bg-burgundy transition-all duration-300 ease-out group-hover:w-full rounded-full"></span>
+          </a>
+
+          <a href="#catalogo" data-nav-filter="nacional" class="relative group py-1.5 hover:text-burgundy transition whitespace-nowrap">
+            Cortes Nacionales
+            <span class="absolute left-0 bottom-0 h-[2px] w-0 bg-burgundy transition-all duration-300 ease-out group-hover:w-full rounded-full"></span>
+          </a>
+
+          <a href="#catalogo" data-nav-filter="importado" class="relative group py-1.5 hover:text-burgundy transition whitespace-nowrap">
+            Cortes Importados
+            <span class="absolute left-0 bottom-0 h-[2px] w-0 bg-bronze transition-all duration-300 ease-out group-hover:w-full rounded-full"></span>
+          </a>
+
+          <a href="#catalogo" data-nav-filter="menudencia" class="relative group py-1.5 text-burgundy font-bold transition whitespace-nowrap">
+            Menudencias
+            <span class="absolute left-0 bottom-0 h-[2px] w-0 bg-burgundy transition-all duration-300 ease-out group-hover:w-full rounded-full"></span>
+          </a>
+
+          <a href="#mayorista" class="relative group py-1.5 hover:text-burgundy transition whitespace-nowrap">
+            Mayorista (Horeca)
+            <span class="absolute left-0 bottom-0 h-[2px] w-0 bg-burgundy transition-all duration-300 ease-out group-hover:w-full rounded-full"></span>
+          </a>
+
+          <a href="#contacto" class="relative group py-1.5 hover:text-burgundy transition whitespace-nowrap">
+            Contacto
+            <span class="absolute left-0 bottom-0 h-[2px] w-0 bg-burgundy transition-all duration-300 ease-out group-hover:w-full rounded-full"></span>
+          </a>
         </nav>
 
         <!-- Acciones: WhatsApp + Carrito + Menú Móvil -->
