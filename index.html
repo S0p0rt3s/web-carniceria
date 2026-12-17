@@ -125,13 +125,12 @@
           <button type="button" id="mobileMenuBtn"
                   class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-stone-300 text-charcoal hover:bg-cream transition"
                   aria-label="Abrir menú">
-            <i class="fa-solid fa-bars"></i>
+            <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
           </button>
         </div>
       </div>
     </div>
-
-    <!-- Menú Móvil Desplegable -->
+   
     <!-- Menú Móvil Desplegable Moderno -->
     <div id="mobileMenu" class="hidden lg:hidden bg-alabaster/98 backdrop-blur-lg border-t border-stone-200 shadow-xl px-4 py-4">
       <div class="space-y-1.5">
@@ -691,5 +690,25 @@
   </div>
 
   <script src="assets/js/app.js"></script>
+  <!-- Cambio automático entre ícono hamburguesa (☰) y X -->
+  <script>
+    (function () {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (!menu || !icon || !btn) return;
+
+      const syncIcon = () => {
+        const isClosed = menu.classList.contains('hidden');
+        icon.classList.toggle('fa-bars', isClosed);
+        icon.classList.toggle('fa-xmark', !isClosed);
+        btn.setAttribute('aria-label', isClosed ? 'Abrir menú' : 'Cerrar menú');
+      };
+
+      const observer = new MutationObserver(syncIcon);
+      observer.observe(menu, { attributes: true, attributeFilter: ['class'] });
+      syncIcon();
+    })();
+  </script>
 </body>
 </html>
