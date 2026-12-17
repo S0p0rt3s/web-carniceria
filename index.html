@@ -132,18 +132,103 @@
     </div>
 
     <!-- Menú Móvil Desplegable -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-alabaster border-t border-stone-200 px-4 py-4 space-y-2">
-      <a href="#inicio" class="block py-2 px-3 rounded-lg hover:bg-cream font-medium">Inicio</a>
-      <a href="#catalogo" data-nav-filter="nacional" class="block py-2 px-3 rounded-lg hover:bg-cream font-medium">Cortes Nacionales</a>
-      <a href="#catalogo" data-nav-filter="importado" class="block py-2 px-3 rounded-lg hover:bg-cream font-medium">Cortes Importados</a>
-      <a href="#catalogo" data-nav-filter="menudencia" class="block py-2 px-3 rounded-lg hover:bg-cream font-medium">Menudencias de Res</a>
-      <a href="#mayorista" class="block py-2 px-3 rounded-lg hover:bg-cream font-medium">Ventas al por Mayor (Horeca)</a>
-      <a href="#contacto" class="block py-2 px-3 rounded-lg hover:bg-cream font-medium">Contacto</a>
-      <a href="https://wa.me/51999888777?text=Hola%20Cortes%20%26%20Origen%2C%20deseo%20cotizar%20cortes%20de%20res."
-         target="_blank" rel="noopener noreferrer"
-         class="flex items-center justify-center gap-2 bg-burgundy text-white font-semibold py-2.5 rounded-lg mt-2">
-        <i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp
-      </a>
+    <!-- Menú Móvil Desplegable Moderno -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-alabaster/98 backdrop-blur-lg border-t border-stone-200 shadow-xl px-4 py-4">
+      <div class="space-y-1.5">
+        <a href="#inicio"
+           class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream active:scale-[0.99] transition group">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-cream border border-stone-200 text-burgundy flex items-center justify-center group-hover:bg-burgundy group-hover:text-white transition">
+              <i class="fa-solid fa-house text-sm"></i>
+            </span>
+            <span class="font-semibold text-charcoal text-sm">Inicio</span>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-stone-400 group-hover:text-burgundy group-hover:translate-x-0.5 transition"></i>
+        </a>
+
+        <a href="#catalogo" data-nav-filter="nacional"
+           class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream active:scale-[0.99] transition group">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-cream border border-stone-200 text-burgundy flex items-center justify-center group-hover:bg-burgundy group-hover:text-white transition">
+              <i class="fa-solid fa-drumstick-bite text-sm"></i>
+            </span>
+            <div class="leading-tight">
+              <span class="block font-semibold text-charcoal text-sm">Cortes Nacionales</span>
+              <span class="block text-[11px] text-stone-500">Selección fresca del día</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-stone-400 group-hover:text-burgundy group-hover:translate-x-0.5 transition"></i>
+        </a>
+
+        <a href="#catalogo" data-nav-filter="importado"
+           class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream active:scale-[0.99] transition group">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-bronze/15 border border-bronze/30 text-bronze-dark flex items-center justify-center group-hover:bg-bronze group-hover:text-white transition">
+              <i class="fa-solid fa-crown text-sm"></i>
+            </span>
+            <div class="leading-tight">
+              <span class="block font-semibold text-charcoal text-sm">Cortes Importados</span>
+              <span class="block text-[11px] text-stone-500">Angus &amp; Prime al vacío</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-stone-400 group-hover:text-bronze-dark group-hover:translate-x-0.5 transition"></i>
+        </a>
+
+        <a href="#catalogo" data-nav-filter="menudencia"
+           class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-burgundy/5 border border-burgundy/15 hover:bg-burgundy/10 active:scale-[0.99] transition group">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-burgundy text-white flex items-center justify-center shadow-sm">
+              <i class="fa-solid fa-fire-flame-curved text-sm"></i>
+            </span>
+            <div class="leading-tight">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-burgundy text-sm">Menudencias de Res</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-burgundy text-white">Especialidad</span>
+              </div>
+              <span class="block text-[11px] text-stone-600">Limpias y listas para cocinar</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-burgundy/70 group-hover:translate-x-0.5 transition"></i>
+        </a>
+
+        <a href="#mayorista"
+           class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream active:scale-[0.99] transition group">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-cream border border-stone-200 text-burgundy flex items-center justify-center group-hover:bg-burgundy group-hover:text-white transition">
+              <i class="fa-solid fa-store text-sm"></i>
+            </span>
+            <div class="leading-tight">
+              <span class="block font-semibold text-charcoal text-sm">Ventas al por Mayor</span>
+              <span class="block text-[11px] text-stone-500">Hoteles, parrillas y Horeca</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-stone-400 group-hover:text-burgundy group-hover:translate-x-0.5 transition"></i>
+        </a>
+
+        <a href="#contacto"
+           class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream active:scale-[0.99] transition group">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-cream border border-stone-200 text-burgundy flex items-center justify-center group-hover:bg-burgundy group-hover:text-white transition">
+              <i class="fa-solid fa-location-dot text-sm"></i>
+            </span>
+            <span class="font-semibold text-charcoal text-sm">Contacto</span>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-stone-400 group-hover:text-burgundy group-hover:translate-x-0.5 transition"></i>
+        </a>
+      </div>
+
+      <div class="mt-4 pt-4 border-t border-stone-200 space-y-2.5">
+        <a href="https://wa.me/51999888777?text=Hola%20Cortes%20%26%20Origen%2C%20deseo%20cotizar%20cortes%20de%20res."
+           target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2 bg-burgundy hover:bg-burgundy-dark text-white font-semibold py-3 rounded-xl shadow-md transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Cotizar por WhatsApp</span>
+        </a>
+        <div class="flex items-center justify-center gap-2 text-[11px] text-stone-500">
+          <i class="fa-solid fa-snowflake text-bronze"></i>
+          <span>Cadena de frío garantizada 0°C – 4°C</span>
+        </div>
+      </div>
     </div>
   </header>
 
