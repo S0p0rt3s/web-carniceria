@@ -75,10 +75,20 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between gap-4 lg:gap-6 h-24 sm:h-28">
         <!-- Logo agrandado y protegido con shrink-0 -->
-        <a href="#inicio" class="flex items-center shrink-0 group mr-2 lg:mr-4">
+        <!-- Logo + Texto de marca (el texto SOLO se ve en celulares y tablets) -->
+        <a href="#inicio" class="flex items-center gap-3 shrink-0 group mr-2 lg:mr-4 min-w-0">
           <img src="Imagenes/Logo-Henrys-2.jpg"
                alt="Henry's Menudencias y Carnes"
-               class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover shadow-md border border-stone-200 group-hover:scale-105 transition">
+               class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover shadow-md border-2 border-bronze/40 group-hover:scale-105 transition shrink-0">
+          
+          <div class="flex flex-col leading-tight lg:hidden">
+            <span class="font-display text-xl sm:text-2xl font-bold text-burgundy tracking-tight">
+              Cortes &amp; Origen
+            </span>
+            <span class="text-[11px] sm:text-xs font-medium text-stone-600 uppercase tracking-wider">
+              Henry's · Carnes &amp; Menudencias
+            </span>
+          </div>
         </a>
 
         <!-- Navegación Desktop (una sola línea, sin apretarse) -->
